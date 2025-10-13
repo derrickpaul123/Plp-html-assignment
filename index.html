@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Interactive Web Page Assignment</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Web Interactivity Demo 🚀</h1>
+        <button id="theme-toggle">Toggle Dark Mode</button>
+    </header>
+
+    <section id="interactive-elements">
+        <h2>Interactive Components</h2>
+
+        <div class="faq-item">
+            <button class="faq-toggle">
+                What is JavaScript? (Click Me!)
+            </button>
+            <p class="faq-content">
+                JavaScript is a high-level, interpreted programming language that enables you to create dynamically updating content, control multimedia, animate images, and much more.
+            </p>
+        </div>
+
+        <div class="counter-container">
+            <h3>Simple Counter</h3>
+            <p>Count: <span id="counter-display">0</span></p>
+            <button id="increment-btn">Increment</button>
+            <button id="reset-btn">Reset</button>
+        </div>
+    </section>
+
+    <section id="form-validation">
+        <h2>User Registration Form (Custom Validation)</h2>
+        <form id="registration-form" novalidate>
+            <div>
+                <label for="username">Username (Min 4 chars)</label>
+                <input type="text" id="username" name="username">
+                <span id="username-error" class="error-message"></span>
+            </div>
+
+            <div>
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email">
+                <span id="email-error" class="error-message"></span>
+            </div>
+
+            <div>
+                <label for="password">Password (Min 8 chars)</label>
+                <input type="password" id="password" name="password">
+                <span id="password-error" class="error-message"></span>
+            </div>
+
+            <button type="submit">Register</button>
+            <p id="form-success" class="success-message"></p>
+        </form>
+    </section>
+
+    <script src="script.js"></script>
+</body>
+</html>
