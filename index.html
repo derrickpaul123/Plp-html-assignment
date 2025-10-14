@@ -1,62 +1,51 @@
+@@ -0,0 +1,51 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Interactive Web Page Assignment</title>
-    <link rel="stylesheet" href="style.css">
+    <title>Library Card Interface</title>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-    <header>
-        <h1>Web Interactivity Demo 🚀</h1>
-        <button id="theme-toggle">Toggle Dark Mode</button>
-    </header>
+    <div class="container">
+        <h1>Library Card Interface</h1>
 
-    <section id="interactive-elements">
-        <h2>Interactive Components</h2>
-
-        <div class="faq-item">
-            <button class="faq-toggle">
-                What is JavaScript? (Click Me!)
-            </button>
-            <p class="faq-content">
-                JavaScript is a high-level, interpreted programming language that enables you to create dynamically updating content, control multimedia, animate images, and much more.
-            </p>
+        <!-- Part 1 & 3: Card with Flip Animation -->
+        <div class="card" id="library-card">
+            <div class="card-inner">
+                <div class="card-front">
+                    <h2>Library Book</h2>
+                    <p>Title: The Great Adventure</p>
+                    <p>Author: Jane Doe</p>
+                    <p id="availability">Availability: Checking...</p>
+                    <button class="action-button" onclick="flipCard()">View Details</button>
+                </div>
+                <div class="card-back">
+                    <h2>Book Details</h2>
+                    <p>ISBN: 123-456-789</p>
+                    <p>Published: 2023</p>
+                    <p>Genre: Adventure</p>
+                    <button class="action-button" onclick="flipCard()">Back to Front</button>
+                </div>
+            </div>
         </div>
 
-        <div class="counter-container">
-            <h3>Simple Counter</h3>
-            <p>Count: <span id="counter-display">0</span></p>
-            <button id="increment-btn">Increment</button>
-            <button id="reset-btn">Reset</button>
+        <!-- Part 3: Modal with Slide-In Animation -->
+        <button class="action-button" onclick="showModal()">Show Loan Info</button>
+        <div class="modal" id="modal">
+            <div class="modal-content">
+                <h2>Loan Information</h2>
+                <p>Loan Period: 14 days</p>
+                <p>Late Fee: $1/day</p>
+                <button class="action-button" onclick="hideModal()">Close</button>
+            </div>
         </div>
-    </section>
 
-    <section id="form-validation">
-        <h2>User Registration Form (Custom Validation)</h2>
-        <form id="registration-form" novalidate>
-            <div>
-                <label for="username">Username (Min 4 chars)</label>
-                <input type="text" id="username" name="username">
-                <span id="username-error" class="error-message"></span>
-            </div>
-
-            <div>
-                <label for="email">Email</label>
-                <input type="email" id="email" name="email">
-                <span id="email-error" class="error-message"></span>
-            </div>
-
-            <div>
-                <label for="password">Password (Min 8 chars)</label>
-                <input type="password" id="password" name="password">
-                <span id="password-error" class="error-message"></span>
-            </div>
-
-            <button type="submit">Register</button>
-            <p id="form-success" class="success-message"></p>
-        </form>
-    </section>
+        <!-- Part 1: Loading Spinner -->
+        <div class="spinner" id="spinner"></div>
+        <button class="action-button" onclick="toggleSpinner()">Toggle Loading</button>
+    </div>
 
     <script src="script.js"></script>
 </body>

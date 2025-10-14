@@ -1,82 +1,49 @@
-// ==========================================================
-// Part 1 & 2: Interactive Features & Event Handling
-// ==========================================================
+@@ -0,0 +1,46 @@
+// Part 2: Global variable to track spinner state
+let isSpinnerActive = false;
 
-// --- Feature 1: Light/Dark Mode Toggle ---
-const themeToggleBtn = document.getElementById('theme-toggle');
-const body = document.body;
-
-// Function to set the theme
-function setTheme(isDark) {
-    if (isDark) {
-        body.classList.add('dark-mode');
-        localStorage.setItem('theme', 'dark');
-    } else {
-        body.classList.remove('dark-mode');
-        localStorage.setItem('theme', 'light');
-    }
+// Part 2: Function to check book availability (demonstrates parameters and return)
+function checkBookAvailability(totalCopies, loanedCopies) {
+    // Local scope variables
+    const availableCopies = totalCopies - loanedCopies;
+    return availableCopies > 0 ? `Available: ${availableCopies} copies` : 'No copies available';
 }
 
-// Check local storage for saved theme preference on page load
-const savedTheme = localStorage.getItem('theme');
-if (savedTheme === 'dark') {
-    setTheme(true);
+// Part 2: Function to update availability display (demonstrates reuse and DOM manipulation)
+function updateAvailabilityDisplay(total, loaned, elementId) {
+    const availabilityText = checkBookAvailability(total, loaned);
+    document.getElementById(elementId).textContent = availabilityText;
 }
 
-// Add a 'click' event listener to the toggle button
-themeToggleBtn.addEventListener('click', () => {
-    // Toggle the theme based on the current state
-    const isDark = body.classList.contains('dark-mode');
-    setTheme(!isDark);
-});
-
-// --- Feature 2: Collapsible FAQ Section ---
-const faqToggle = document.querySelector('.faq-toggle');
-const faqContent = document.querySelector('.faq-content');
-
-// Add a 'click' event listener to the FAQ button
-faqToggle.addEventListener('click', () => {
-    // Check the current display style of the content
-    const isHidden = faqContent.style.display === 'none' || faqContent.style.display === '';
-    
-    // Toggle the display property to show or hide the content
-    faqContent.style.display = isHidden ? 'block' : 'none';
-});
-
-// --- Feature 3: Counter Button Game ---
-let count = 0;
-const counterDisplay = document.getElementById('counter-display');
-const incrementBtn = document.getElementById('increment-btn');
-const resetBtn = document.getElementById('reset-btn');
-
-// 'click' event listener for increment button
-incrementBtn.addEventListener('click', () => {
-    count++;
-    counterDisplay.textContent = count;
-});
-
-// 'click' event listener for reset button
-resetBtn.addEventListener('click', () => {
-    count = 0;
-    counterDisplay.textContent = count;
-});
-
-
-// ==========================================================
-// Part 3: Form Validation
-// ==========================================================
-
-const form = document.getElementById('registration-form');
-const usernameInput = document.getElementById('username');
-const emailInput = document.getElementById('email');
-const passwordInput = document.getElementById('password');
-const formSuccessMessage = document.getElementById('form-success');
-
-// Helper function to show/hide error messages
-function displayError(elementId, message) {
-    const errorElement = document.getElementById(elementId);
-    errorElement.textContent = message;
-    errorElement.style.visibility = message ? 'visible' : 'hidden';
+// Part 3: Function to flip card (triggers CSS animation)
+function flipCard() {
+    const card = document.getElementById('library-card');
+    card.classList.toggle('flipped');
 }
 
-// ---
+// Part 3: Function to show modal (triggers CSS slide-in animation)
+function showModal() {
+    const modal = document.getElementById('modal');
+    modal.classList.add('active');
+}
+
+// Part 3: Function to hide modal (triggers CSS slide-out animation)
+function hideModal() {
+    const modal = document.getElementById('modal');
+    modal.classList.remove('active');
+}
+
+// Part 3: Function to toggle spinner (triggers CSS animation)
+function toggleSpinner() {
+    isSpinnerActive = !isSpinnerActive;
+    const spinner = document.getElementById('spinner');
+    spinner.classList.toggle('active', isSpinnerActive);
+}
+
+// Part 2: Initialize availability on page load
+document.addEventListener('DOMContentLoaded', () => {
+    // Example usage of reusable function with different parameters
+    updateAvailabilityDisplay(5, 2, 'availability');
+});
+Footer
+© 2025 GitHub, I
